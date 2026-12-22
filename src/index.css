@@ -211,7 +211,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; }
 .hero-posters { position: absolute; right: clamp(20px, 6vw, 110px); top: 50%; width: 420px; height: 560px; transform: translateY(-46%); z-index: 1; pointer-events: none; }
 .hero-poster {
-  position: absolute; width: 230px; border-radius: 18px;
+  position: absolute; width: 230px; height: auto; border-radius: 18px;
   box-shadow: 0 30px 70px -20px rgba(0, 0, 0, 0.75), 0 0 0 4px rgba(255, 255, 255, 0.9);
   transition: transform 0.3s ease-out;
 }
