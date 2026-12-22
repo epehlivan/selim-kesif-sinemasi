@@ -187,7 +187,7 @@ function Hero(props: { onRandom: () => void; counts: Record<CategoryKey, number>
           Doğayı, bilimi, macerayı ve duyguları anlatan çizgi diziler ve filmler. Her biri bir kapak, bir hikâye ve öğrendiği bir şeyle.
         </p>
         <ul className="hero-stats">
-          <li><strong>15</strong> Seçkin Yapım</li>
+          <li><strong>{CARTOONS.length}</strong> Seçkin Yapım</li>
           <li><strong>8</strong> Yaş Odaklı</li>
           <li><strong>YouTube'suz</strong> Güvenli Liste</li>
         </ul>
@@ -444,7 +444,7 @@ function Catalog(props: {
           <p className="eyebrow">Katalog</p>
           <h2 className="section-title">{props.classic ? "Selim'in Keşif Sineması" : 'Tüm keşifler bir arada'}</h2>
           {props.classic && (
-            <p className="classic-lead">8 yaş için seçilmiş 15 eğitici çizgi dizi ve film. YouTube bağlantısı içermeyen güvenli liste.</p>
+            <p className="classic-lead">8 yaş için seçilmiş {CARTOONS.length} eğitici çizgi dizi ve film. YouTube bağlantısı içermeyen güvenli liste.</p>
           )}
         </div>
         <p className="result-count" aria-live="polite">
@@ -785,10 +785,10 @@ export default function App() {
 
   const poolLabel =
     results.length === CARTOONS.length
-      ? '15 yapımın tamamı arasından seçiliyor'
+      ? `${CARTOONS.length} yapımın tamamı arasından seçiliyor`
       : results.length > 0
         ? `Filtrelenmiş ${results.length} yapım arasından seçiliyor`
-        : 'Filtre sonucu boş olduğu için 15 yapımın tamamı arasından seçiliyor';
+        : `Filtre sonucu boş olduğu için ${CARTOONS.length} yapımın tamamı arasından seçiliyor`;
 
   const classic = theme === 'klasik';
 
@@ -820,7 +820,7 @@ export default function App() {
             <ul className="parent-points">
               <li><b>YouTube yok.</b> Listede hiçbir YouTube bağlantısı bulunmaz; yalnızca doğrulanmış platform sayfaları açılır.</li>
               <li><b>Yaş ve IMDb.</b> Her yapımda önerilen yaş sınırı, yayın yılı ve IMDb puanı yer alır. 8+ yapımları birlikte izlemeniz önerilir.</li>
-              <li><b>Platformlar değişebilir.</b> Yayın bilgileri 21 Aralık 2026'da kontrol edildi; izlemeden önce platformda tekrar bakın.</li>
+              <li><b>Platformlar değişebilir.</b> Yayın bilgileri 21–22 Aralık 2026'da kontrol edildi; izlemeden önce platformda tekrar bakın.</li>
               <li><b>Listeniz bu cihazda saklanır.</b> İzleme listesi, izlendi işaretleri ve tema tercihi tarayıcıda tutulur.</li>
             </ul>
           </div>
