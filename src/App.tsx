@@ -6,12 +6,15 @@ import {
   ageNumber,
   categoryInfo,
   categoryKeyOf,
+  hasTurkishAudio,
+  isYoutubeUrl,
   isPlatformUnverified,
   platformName,
   posterSrc,
   startYear,
   verifiedUrl,
   type Cartoon,
+  type DubStatus,
   type CategoryKey,
 } from './data/catalog';
 import { watchlistStorage, type Theme } from './services/watchlistStorage';
@@ -20,6 +23,9 @@ import { HeroScene } from './components/HeroScene';
 type TypeFilter = 'Tümü' | 'Dizi' | 'Film';
 type ListFilter = 'hepsi' | 'liste' | 'izlendi';
 type SortKey = 'onerilen' | 'imdb' | 'yil' | 'yas';
+type LangFilter = 'hepsi' | 'tr-ses' | 'tr-altyazi';
+
+const RESET_FILTERS: Filters = { q: '', cat: 'hepsi', type: 'Tümü', platform: '', lang: 'hepsi', list: 'hepsi', sort: 'onerilen' };
 
 const trLower = (s: string) => s.toLocaleLowerCase('tr-TR');
 
@@ -43,6 +49,30 @@ function scrollToId(id: string) {
 }
 
 /* ---------------- İkonlar ---------------- */
+/* ---------------- Türkçe dil rozetleri ---------------- */
+function dubBadge(s: DubStatus): { text: string; cls: string } {
+  if (s === 'Var') return { text: 'TR Dublaj', cls: 'dub-yes' };
+  if (s === 'Orijinal Türkçe') return { text: 'Orijinal Türkçe', cls: 'dub-yes' };
+  if (s === 'Diyalogsuz') return { text: 'Diyalogsuz', cls: 'dub-na' };
+  if (s === 'Yok') return { text: 'TR Dublaj Yok', cls: 'dub-no' };
+  return { text: 'TR Dublaj ?', cls: 'dub-unknown' };
+}
+
+function LangBadges({ c }: { c: Cartoon }) {
+  const d = dubBadge(c.turkceDublaj);
+  return (
+    <ul className="lang-badges" aria-label="Türkçe dil seçenekleri">
+      <li className={`lang-badge ${d.cls}`} title={`Türkçe dublaj: ${c.turkceDublaj}`}>
+        {d.cls === 'dub-yes' && <span aria-hidden="true">◉ </span>}
+        {d.text}
+      </li>
+      {c.turkceAltyazi === 'Var' && (
+        <li className="lang-badge sub-yes" title="Türkçe altyazı: Var">TR Altyazı</li>
+      )}
+    </ul>
+  );
+}
+
 const Icon = {
   bookmark: (filled: boolean) => (
     <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
@@ -189,7 +219,7 @@ function Hero(props: { onRandom: () => void; counts: Record<CategoryKey, number>
         <ul className="hero-stats">
           <li><strong>{CARTOONS.length}</strong> Seçkin Yapım</li>
           <li><strong>8</strong> Yaş Odaklı</li>
-          <li><strong>YouTube'suz</strong> Güvenli Liste</li>
+          <li><strong>Resmî</strong> İzleme Kaynakları</li>
         </ul>
         <div className="hero-cta">
           <button className="btn btn-accent btn-lg" onClick={() => scrollToId('yolculuk')}>
@@ -378,6 +408,7 @@ function Card({ c, index, inList, watched, onToggleList, onToggleWatched, onOpen
         </ul>
         <p className="card-plot"><b>Konusu:</b> {c.plot}</p>
         <p className="card-teaches"><b>Ne Öğretir?</b> {c.teaches}</p>
+        <LangBadges c={c} />
         <ul className="platforms">
           {c.platformlar.map((p) => (
             <li key={p} className={isPlatformUnverified(p) ? 'unverified' : ''} title={isPlatformUnverified(p) ? p : undefined}>
@@ -418,6 +449,7 @@ interface Filters {
   cat: CategoryKey | 'hepsi';
   type: TypeFilter;
   platform: string;
+  lang: LangFilter;
   list: ListFilter;
   sort: SortKey;
 }
@@ -436,7 +468,7 @@ function Catalog(props: {
 }) {
   const { filters: f, setFilters } = props;
   const set = (patch: Partial<Filters>) => setFilters({ ...f, ...patch });
-  const dirty = f.q || f.cat !== 'hepsi' || f.type !== 'Tümü' || f.platform || f.list !== 'hepsi' || f.sort !== 'onerilen';
+  const dirty = f.q || f.cat !== 'hepsi' || f.type !== 'Tümü' || f.platform || f.lang !== 'hepsi' || f.list !== 'hepsi' || f.sort !== 'onerilen';
   return (
     <section className="catalog" id="katalog">
       <div className="catalog-head">
@@ -444,7 +476,7 @@ function Catalog(props: {
           <p className="eyebrow">Katalog</p>
           <h2 className="section-title">{props.classic ? "Selim'in Keşif Sineması" : 'Tüm keşifler bir arada'}</h2>
           {props.classic && (
-            <p className="classic-lead">8 yaş için seçilmiş {CARTOONS.length} eğitici çizgi dizi ve film. YouTube bağlantısı içermeyen güvenli liste.</p>
+            <p className="classic-lead">8 yaş için seçilmiş {CARTOONS.length} eğitici çizgi dizi ve film. Yalnızca resmî ve lisanslı izleme kaynakları listelenir.</p>
           )}
         </div>
         <p className="result-count" aria-live="polite">
@@ -491,6 +523,12 @@ function Catalog(props: {
               ✓ İzlenenler ({props.watched.length})
             </button>
           </div>
+          <div className="filter-group" role="group" aria-label="Türkçe dil">
+            <span className="filter-label">Dil</span>
+            <button className={`pill ${f.lang === 'hepsi' ? 'active' : ''}`} aria-pressed={f.lang === 'hepsi'} onClick={() => set({ lang: 'hepsi' })}>Hepsi</button>
+            <button className={`pill ${f.lang === 'tr-ses' ? 'active' : ''}`} aria-pressed={f.lang === 'tr-ses'} onClick={() => set({ lang: 'tr-ses' })}>Türkçe dublajlı</button>
+            <button className={`pill ${f.lang === 'tr-altyazi' ? 'active' : ''}`} aria-pressed={f.lang === 'tr-altyazi'} onClick={() => set({ lang: 'tr-altyazi' })}>Türkçe altyazılı</button>
+          </div>
           <label className="select">
             <span className="filter-label">Platform</span>
             <select value={f.platform} onChange={(e) => set({ platform: e.target.value })}>
@@ -513,7 +551,7 @@ function Catalog(props: {
             {Icon.dice} Bu Akşam Ne İzleyelim?
           </button>
           {dirty && (
-            <button className="pill reset" onClick={() => setFilters({ q: '', cat: 'hepsi', type: 'Tümü', platform: '', list: 'hepsi', sort: 'onerilen' })}>
+            <button className="pill reset" onClick={() => setFilters(RESET_FILTERS)}>
               Filtreleri temizle ×
             </button>
           )}
@@ -523,7 +561,7 @@ function Catalog(props: {
       {props.results.length === 0 ? (
         <div className="empty">
           <p>Bu filtrelerle eşleşen yapım bulunamadı.</p>
-          <button className="btn btn-accent" onClick={() => setFilters({ q: '', cat: 'hepsi', type: 'Tümü', platform: '', list: 'hepsi', sort: 'onerilen' })}>
+          <button className="btn btn-accent" onClick={() => setFilters(RESET_FILTERS)}>
             Tümünü göster
           </button>
         </div>
@@ -609,6 +647,12 @@ function DetailModal(props: {
           <h3>Ne Öğretir?</h3>
           <p>{c.teaches}</p>
         </div>
+        <h3>Türkçe Dil Seçenekleri</h3>
+        <dl className="detail-lang">
+          <div><dt>Türkçe dublaj</dt><dd className={dubBadge(c.turkceDublaj).cls}>{c.turkceDublaj}</dd></div>
+          <div><dt>Türkçe altyazı</dt><dd className={c.turkceAltyazi === 'Var' ? 'sub-yes' : c.turkceAltyazi === 'Yok' ? 'dub-no' : 'dub-unknown'}>{c.turkceAltyazi}</dd></div>
+        </dl>
+        {c.dilNotu && <p className="detail-lang-note">{c.dilNotu}</p>}
         <h3>Nerede İzlenir?</h3>
         <ul className="platforms">
           {c.platformlar.map((p) => (
@@ -624,7 +668,7 @@ function DetailModal(props: {
           </button>
           {url && (
             <a className="btn btn-accent big" href={url} target="_blank" rel="noopener noreferrer">
-              İzle / Platformda Aç {Icon.external}
+              {isYoutubeUrl(url) ? 'YouTube’da Aç (resmî kanal)' : 'İzle / Platformda Aç'} {Icon.external}
             </a>
           )}
         </div>
@@ -717,7 +761,7 @@ export default function App() {
   const initial = useMemo(() => watchlistStorage.loadLibrary(), []);
   const [watchlist, setWatchlist] = useState<string[]>(initial.watchlist);
   const [watched, setWatched] = useState<string[]>(initial.watched);
-  const [filters, setFilters] = useState<Filters>({ q: '', cat: 'hepsi', type: 'Tümü', platform: '', list: 'hepsi', sort: 'onerilen' });
+  const [filters, setFilters] = useState<Filters>(RESET_FILTERS);
   const [detail, setDetail] = useState<Cartoon | null>(null);
   const [randomOpen, setRandomOpen] = useState(false);
 
@@ -747,6 +791,8 @@ export default function App() {
       if (filters.cat !== 'hepsi' && categoryKeyOf(c.kategori) !== filters.cat) return false;
       if (filters.type !== 'Tümü' && c.tur !== filters.type) return false;
       if (filters.platform && !c.platformlar.map(platformName).includes(filters.platform)) return false;
+      if (filters.lang === 'tr-ses' && !hasTurkishAudio(c)) return false;
+      if (filters.lang === 'tr-altyazi' && c.turkceAltyazi !== 'Var') return false;
       if (filters.list === 'liste' && !watchlist.includes(c.slug)) return false;
       if (filters.list === 'izlendi' && !watched.includes(c.slug)) return false;
       if (q) {
@@ -818,9 +864,10 @@ export default function App() {
               <h2 className="section-title">Güvenli ve eğitici bir izleme listesi</h2>
             </div>
             <ul className="parent-points">
-              <li><b>YouTube yok.</b> Listede hiçbir YouTube bağlantısı bulunmaz; yalnızca doğrulanmış platform sayfaları açılır.</li>
+              <li><b>Resmî kaynaklar.</b> Yalnızca doğrulanmış platform sayfaları ve resmî/lisanslı YouTube kanalları (ör. TRT Çocuk, PBS KIDS, Minika) bağlantı olarak verilir.</li>
+              <li><b>Türkçe dublaj ve altyazı.</b> Her yapımda Türkçe dublaj ve Türkçe altyazı durumu ayrı ayrı belirtilir; doğrulanamayan bilgiler açıkça "Doğrulanamadı" olarak işaretlenir.</li>
               <li><b>Yaş ve IMDb.</b> Her yapımda önerilen yaş sınırı, yayın yılı ve IMDb puanı yer alır. 8+ yapımları birlikte izlemeniz önerilir.</li>
-              <li><b>Platformlar değişebilir.</b> Yayın bilgileri 21–22 Aralık 2026'da kontrol edildi; izlemeden önce platformda tekrar bakın.</li>
+              <li><b>Platformlar değişebilir.</b> Yayın ve dil bilgileri 21–23 Aralık 2026'da kontrol edildi; izlemeden önce platformda tekrar bakın.</li>
               <li><b>Listeniz bu cihazda saklanır.</b> İzleme listesi, izlendi işaretleri ve tema tercihi tarayıcıda tutulur.</li>
             </ul>
           </div>

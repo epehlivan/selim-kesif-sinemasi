@@ -3,11 +3,12 @@
     "hazirlanma_tarihi": "2026-12-21",
     "hedef": "Selim (8 yaş) için eğitici çizgi film sitesi",
     "dil": "tr",
-    "adet": 34,
-    "adet_notu": "İlk sürümde 15 yapım vardı; 22.12.2026'da seçici bir araştırmayla 19 yeni yapım eklendi (toplam 34: 17 dizi, 17 film).",
-    "platform_notu": "İlk 15 yapımın platform bilgileri 21.12.2026'da, yeni eklenen 19 yapımınkiler 22.12.2026'da JustWatch TR ve platformların TR sayfaları üzerinden kontrol edildi. Kataloglar değişebilir; yalnızca açılıp doğrulanan URL'ler eklendi. YouTube, ailenin çocuklar için istemediği platform olduğu için bilerek listelenmedi.",
+    "adet": 38,
+    "adet_notu": "İlk sürümde 15 yapım vardı; 22.12.2026'da 19 yeni yapım eklendi (34). 23.12.2026'da seçici araştırmayla 4 yeni dizi eklendi (toplam 38: 21 dizi, 17 film).",
+    "platform_notu": "Platform bilgileri 21–23.12.2026'da JustWatch TR, platformların TR sayfaları ve resmî YouTube kanalları üzerinden kontrol edildi. Kataloglar değişebilir; yalnızca açılıp doğrulanan URL'ler eklendi. 23.12.2026'dan itibaren resmî/lisanslı YouTube kanalları da izleme kaynağı olarak listeleniyor.",
     "poster_notu": "Kapaklar posters/<slug>.jpg, 500 px genişlik, JPEG. posters.tar.gz içinde posters/ klasörü var.",
-    "secim_notu": "Yeni yapımlar IMDb puanı (yaklaşık 7,0 ve üzeri), Common Sense Media önerilen yaşı (8 ve altı), eğitici değer/güçlü mesaj ve Türkiye'de yaygın bir platformda abonelikle izlenebilme ölçütlerine göre seçildi."
+    "secim_notu": "Yeni yapımlar IMDb puanı (yaklaşık 7,0 ve üzeri), Common Sense Media önerilen yaşı (8 ve altı), eğitici değer/güçlü mesaj ve Türkiye'de yaygın bir platformda abonelikle izlenebilme ölçütlerine göre seçildi.",
+    "dil_notu": "turkceDublaj / turkceAltyazi alanları 23.12.2026'da Netflix TR sayfalarındaki dil listeleri, TV+ yayın bilgisi, tabii ve The Dubbing Database üzerinden kontrol edildi. Disney+ sayfaları dil listesi göstermediği için Disney+ yapımlarında altyazı 'Doğrulanamadı' bırakıldı."
   },
   "kategoriler": [
     "Doğa & Hayvanlar",
@@ -28,10 +29,11 @@
       "aciklama": "Chris ve Martin Kratt, dünyanın dört bir yanındaki vahşi hayvanları keşfeder. 'Yaratık Gücü' kıyafetleriyle hayvanların süper güçlerini deneyimler, kötü adamlardan doğayı korurlar.",
       "platformlar": [
         "MinikaGO (TV yayını, Vikipedi'ye göre)",
-        "Da Vinci Learning (TV yayını, Vikipedi'ye göre)"
+        "Da Vinci Learning (TV yayını, Vikipedi'ye göre)",
+        "YouTube (MinikaGO resmî kanalı)"
       ],
       "platform_dogrulama": "Türkiye'de güncel bir dijital yayın platformu doğrulanamadı; JustWatch TR sayfası sağlayıcı adını göstermiyor. İzlemeden önce kontrol edilmeli.",
-      "url": null,
+      "url": "https://www.youtube.com/playlist?list=PLix9--rs3_qSO0cWaH0JabkQj1Z_yYf_B",
       "slug": "kratt-kardesler",
       "releaseYear": "2011–günümüz",
       "imdbRating": 7.7,
@@ -44,7 +46,10 @@
       "imdbVotes": 3544,
       "imdbRatingSource": "IMDb resmi veri seti (datasets.imdbws.com title.ratings.tsv), 21.12.2026 tarihinde indirildi",
       "releaseYearNote": "İngilizce Vikipedi: 2011–günümüz.",
-      "posterSource": "JustWatch TR kapak görseli (og:image)"
+      "posterSource": "JustWatch TR kapak görseli (og:image)",
+      "turkceDublaj": "Var",
+      "turkceAltyazi": "Doğrulanamadı",
+      "dilNotu": "The Dubbing Database (dubdb.fandom.com): \"Kratt Kardeşler\" Türkçe dublajı Haziran 2015’te MinikaGO’da başladı. Bölümler MinikaGO’nun resmî YouTube kanalında yayımlanıyor."
     },
     {
       "id": 2,
@@ -73,7 +78,10 @@
       "posterFile": "posters/ejderhani-nasil-egitirsin.jpg",
       "imdbVotes": 917561,
       "imdbRatingSource": "IMDb resmi veri seti (datasets.imdbws.com title.ratings.tsv), 21.12.2026 tarihinde indirildi",
-      "posterSource": "JustWatch TR kapak görseli (og:image)"
+      "posterSource": "JustWatch TR kapak görseli (og:image)",
+      "turkceDublaj": "Var",
+      "turkceAltyazi": "Var",
+      "dilNotu": "Netflix TR sayfasındaki \"Seslendirme\" / \"Alt yazılar\" listesi (23.12.2026)."
     },
     {
       "id": 3,
@@ -100,7 +108,10 @@
       "posterFile": "posters/sihirli-okul-otobusu.jpg",
       "imdbVotes": 1106,
       "imdbRatingSource": "IMDb resmi veri seti (datasets.imdbws.com title.ratings.tsv), 21.12.2026 tarihinde indirildi",
-      "posterSource": "JustWatch TR kapak görseli (og:image)"
+      "posterSource": "JustWatch TR kapak görseli (og:image)",
+      "turkceDublaj": "Var",
+      "turkceAltyazi": "Var",
+      "dilNotu": "Netflix TR sayfasındaki \"Seslendirme\" / \"Alt yazılar\" listesi (23.12.2026)."
     },
     {
       "id": 4,
@@ -129,7 +140,10 @@
       "imdbVotes": 1259,
       "imdbRatingSource": "IMDb resmi veri seti (datasets.imdbws.com title.ratings.tsv), 21.12.2026 tarihinde indirildi",
       "releaseYearNote": "IMDb bitiş yılını 2020 olarak listeliyor; İngilizce Vikipedi son bölüm tarihini 2 Ağustos 2019 olarak veriyor.",
-      "posterSource": "JustWatch TR kapak görseli (og:image)"
+      "posterSource": "JustWatch TR kapak görseli (og:image)",
+      "turkceDublaj": "Var",
+      "turkceAltyazi": "Var",
+      "dilNotu": "Netflix TR sayfasındaki \"Seslendirme\" / \"Alt yazılar\" listesi (23.12.2026)."
     },
     {
       "id": 5,
@@ -157,7 +171,10 @@
       "imdbVotes": 271,
       "imdbRatingSource": "IMDb resmi veri seti (datasets.imdbws.com title.ratings.tsv), 21.12.2026 tarihinde indirildi",
       "releaseYearNote": "İngilizce Vikipedi devam ediyor olarak listeliyor; 6. ve final sezon Mayıs 2026'da Çin'de yayınlandı.",
-      "posterSource": "JustWatch TR kapak görseli (og:image)"
+      "posterSource": "JustWatch TR kapak görseli (og:image)",
+      "turkceDublaj": "Var",
+      "turkceAltyazi": "Var",
+      "dilNotu": "Netflix TR sayfasındaki \"Seslendirme\" / \"Alt yazılar\" listesi (23.12.2026)."
     },
     {
       "id": 6,
@@ -185,7 +202,10 @@
       "posterFile": "posters/bilim-insani-ada-ari.jpg",
       "imdbVotes": 474,
       "imdbRatingSource": "IMDb resmi veri seti (datasets.imdbws.com title.ratings.tsv), 21.12.2026 tarihinde indirildi",
-      "posterSource": "JustWatch TR kapak görseli (og:image)"
+      "posterSource": "JustWatch TR kapak görseli (og:image)",
+      "turkceDublaj": "Yok",
+      "turkceAltyazi": "Var",
+      "dilNotu": "Netflix TR sayfasındaki \"Seslendirme\" / \"Alt yazılar\" listesi (23.12.2026): seslendirme seçenekleri arasında Türkçe yok, altyazılarda Türkçe var. The Dubbing Database (dubdb.fandom.com) Türkçe dublajın (\"Bilim İnsanı Ada Arı\") var olduğunu ve Netflix’te yayımlandığını kaydediyor; ancak güncel Netflix TR listesinde Türkçe seslendirme görünmüyor."
     },
     {
       "id": 7,
@@ -213,7 +233,10 @@
       "posterFile": "posters/hilda.jpg",
       "imdbVotes": 16880,
       "imdbRatingSource": "IMDb resmi veri seti (datasets.imdbws.com title.ratings.tsv), 21.12.2026 tarihinde indirildi",
-      "posterSource": "JustWatch TR kapak görseli (og:image)"
+      "posterSource": "JustWatch TR kapak görseli (og:image)",
+      "turkceDublaj": "Var",
+      "turkceAltyazi": "Var",
+      "dilNotu": "Netflix TR sayfasındaki \"Seslendirme\" / \"Alt yazılar\" listesi (23.12.2026)."
     },
     {
       "id": 8,
@@ -241,7 +264,10 @@
       "posterFile": "posters/esrarengiz-kasaba.jpg",
       "imdbVotes": 189004,
       "imdbRatingSource": "IMDb resmi veri seti (datasets.imdbws.com title.ratings.tsv), 21.12.2026 tarihinde indirildi",
-      "posterSource": "JustWatch TR kapak görseli (og:image)"
+      "posterSource": "JustWatch TR kapak görseli (og:image)",
+      "turkceDublaj": "Var",
+      "turkceAltyazi": "Doğrulanamadı",
+      "dilNotu": "The Dubbing Database (dubdb.fandom.com): \"Esrarengiz Kasaba\" Türkçe dublajı Disney Channel Türkiye’de yayımlandı; dublajın bulunduğu servisler arasında Disney+ sayılıyor. Disney+ sayfası dil listesi göstermiyor."
     },
     {
       "id": 9,
@@ -269,7 +295,10 @@
       "posterFile": "posters/avatar-son-hava-bukucu.jpg",
       "imdbVotes": 463749,
       "imdbRatingSource": "IMDb resmi veri seti (datasets.imdbws.com title.ratings.tsv), 21.12.2026 tarihinde indirildi",
-      "posterSource": "TVmaze (IMDb tt0417299 ile eşleşen 2005 yapımı dizi kaydı); JustWatch görseli yalnızca beyaz zeminde logoydu, kullanılmadı."
+      "posterSource": "TVmaze (IMDb tt0417299 ile eşleşen 2005 yapımı dizi kaydı); JustWatch görseli yalnızca beyaz zeminde logoydu, kullanılmadı.",
+      "turkceDublaj": "Var",
+      "turkceAltyazi": "Var",
+      "dilNotu": "Netflix TR sayfasındaki \"Seslendirme\" / \"Alt yazılar\" listesi (23.12.2026)."
     },
     {
       "id": 10,
@@ -283,7 +312,8 @@
       "aciklama": "İstanbul'da bir mahallede yaşayan Kamil, Hayri, Akın, Mert ve arkadaşlarının günlük maceralarını anlatır. Yerli yapım olmasıyla Selim'e tanıdık bir dünya sunar.",
       "platformlar": [
         "tabii",
-        "TRT Çocuk (TV)"
+        "TRT Çocuk (TV)",
+        "YouTube (TRT Çocuk resmî kanalı)"
       ],
       "platform_dogrulama": "tabii sayfası açılıp doğrulandı; TV kanalı TRT Çocuk (Vikipedi).",
       "url": "https://www.tabii.com/tr/detail/2558/rafadan-tayfa",
@@ -299,7 +329,10 @@
       "imdbVotes": 559,
       "imdbRatingSource": "IMDb resmi veri seti (datasets.imdbws.com title.ratings.tsv), 21.12.2026 tarihinde indirildi",
       "releaseYearNote": "Türkçe Vikipedi: 2014–günümüz.",
-      "posterSource": "Türkçe Vikipedi afişi"
+      "posterSource": "Türkçe Vikipedi afişi",
+      "turkceDublaj": "Orijinal Türkçe",
+      "turkceAltyazi": "Doğrulanamadı",
+      "dilNotu": "Yerli yapım; tabii sayfasında orijinal ses Türkçe olarak listeleniyor. Bölümler TRT Çocuk’un resmî YouTube kanalında da var."
     },
     {
       "id": 11,
@@ -312,10 +345,11 @@
       "ne_ogretir": "Aile bağlarını, arkadaşlığı ve başı derde girdiğinde yaratıcı çözümler bulmayı mizahla öğretir.",
       "aciklama": "Aslan yavrusu Şakir, ailesi ve arkadaşlarıyla birbirinden komik maceralara atılır. Kötü niyetli Kürşat ve oğlunun planları her bölümde bozulur.",
       "platformlar": [
-        "TOD TV (bölüm sayfası arama sonucunda görüldü, doğrulanmadı)"
+        "TOD TV (bölüm sayfası arama sonucunda görüldü, doğrulanmadı)",
+        "YouTube (Kral Şakir resmî kanalı)"
       ],
       "platform_dogrulama": "Dizinin güncel dijital platformu doğrulanamadı. JustWatch TR'ye göre sinema filmi 'Kral Şakir: Oyun Zamanı' TV+ ve TOD TV'de. Orijinal yayın Cartoon Network Türkiye (Vikipedi).",
-      "url": null,
+      "url": "https://www.youtube.com/@KralSakirResmi",
       "slug": "kral-sakir",
       "releaseYear": "2016–2026",
       "imdbRating": 6.1,
@@ -328,7 +362,10 @@
       "imdbVotes": 728,
       "imdbRatingSource": "IMDb resmi veri seti (datasets.imdbws.com title.ratings.tsv), 21.12.2026 tarihinde indirildi",
       "releaseYearNote": "Türkçe Vikipedi yayın tarihini 16 Mayıs 2016 - 10 Nisan 2026 olarak veriyor; IMDb bitiş yılı boş.",
-      "posterSource": "JustWatch TR kapak görseli (og:image)"
+      "posterSource": "JustWatch TR kapak görseli (og:image)",
+      "turkceDublaj": "Orijinal Türkçe",
+      "turkceAltyazi": "Doğrulanamadı",
+      "dilNotu": "Yerli yapım. Bölümler Kral Şakir’in resmî YouTube kanalında (@KralSakirResmi) yayımlanıyor; kanalda Türkçe ses izi bulunuyor."
     },
     {
       "id": 12,
@@ -355,7 +392,10 @@
       "posterFile": "posters/ters-yuz.jpg",
       "imdbVotes": 942340,
       "imdbRatingSource": "IMDb resmi veri seti (datasets.imdbws.com title.ratings.tsv), 21.12.2026 tarihinde indirildi",
-      "posterSource": "JustWatch TR kapak görseli (og:image)"
+      "posterSource": "JustWatch TR kapak görseli (og:image)",
+      "turkceDublaj": "Var",
+      "turkceAltyazi": "Doğrulanamadı",
+      "dilNotu": "The Dubbing Database (dubdb.fandom.com): \"Ters Yüz\" Türkçe dublajı; dublajın bulunduğu servisler arasında Disney+ sayılıyor. Disney+ sayfası dil listesi göstermiyor."
     },
     {
       "id": 13,
@@ -383,7 +423,10 @@
       "posterFile": "posters/vahsi-robot.jpg",
       "imdbVotes": 245282,
       "imdbRatingSource": "IMDb resmi veri seti (datasets.imdbws.com title.ratings.tsv), 21.12.2026 tarihinde indirildi",
-      "posterSource": "JustWatch TR kapak görseli (og:image)"
+      "posterSource": "JustWatch TR kapak görseli (og:image)",
+      "turkceDublaj": "Var",
+      "turkceAltyazi": "Doğrulanamadı",
+      "dilNotu": "JustWatch TR: Netflix. The Dubbing Database (dubdb.fandom.com): \"Vahşi Robot\" Türkçe dublajı; dublajın bulunduğu servisler arasında Netflix sayılıyor."
     },
     {
       "id": 14,
@@ -411,7 +454,10 @@
       "posterFile": "posters/6-super-kahraman.jpg",
       "imdbVotes": 566686,
       "imdbRatingSource": "IMDb resmi veri seti (datasets.imdbws.com title.ratings.tsv), 21.12.2026 tarihinde indirildi",
-      "posterSource": "JustWatch TR kapak görseli (og:image)"
+      "posterSource": "JustWatch TR kapak görseli (og:image)",
+      "turkceDublaj": "Var",
+      "turkceAltyazi": "Doğrulanamadı",
+      "dilNotu": "The Dubbing Database (dubdb.fandom.com): \"6 Süper Kahraman\" Türkçe dublajı; dublajın bulunduğu servisler arasında Disney+ sayılıyor."
     },
     {
       "id": 15,
@@ -439,7 +485,10 @@
       "posterFile": "posters/vol-i.jpg",
       "imdbVotes": 1354269,
       "imdbRatingSource": "IMDb resmi veri seti (datasets.imdbws.com title.ratings.tsv), 21.12.2026 tarihinde indirildi",
-      "posterSource": "JustWatch TR kapak görseli (og:image)"
+      "posterSource": "JustWatch TR kapak görseli (og:image)",
+      "turkceDublaj": "Var",
+      "turkceAltyazi": "Doğrulanamadı",
+      "dilNotu": "The Dubbing Database (dubdb.fandom.com): \"VOL-İ\" Türkçe dublajı; dublajın bulunduğu servisler arasında Disney+ sayılıyor."
     },
     {
       "id": 16,
@@ -469,7 +518,10 @@
       "imdbRatingSource": "IMDb resmi veri seti (datasets.imdbws.com title.ratings.tsv), 22.12.2026 tarihinde indirildi",
       "releaseYearNote": "IMDb bitiş yılını boş bırakıyor; dizi devam ediyor.",
       "ageNote": "Common Sense Media önerilen yaş: 4+ (commonsensemedia.org/tv-reviews/bluey)",
-      "posterSource": "JustWatch TR kapak görseli (og:image) (https://images.justwatch.com/poster/185497966/s718/bluey.jpg)"
+      "posterSource": "JustWatch TR kapak görseli (og:image) (https://images.justwatch.com/poster/185497966/s718/bluey.jpg)",
+      "turkceDublaj": "Var",
+      "turkceAltyazi": "Doğrulanamadı",
+      "dilNotu": "The Dubbing Database (dubdb.fandom.com): Bluey Türkçe dublajı; dublajın bulunduğu servisler arasında Disney+ sayılıyor."
     },
     {
       "id": 17,
@@ -498,7 +550,10 @@
       "imdbVotes": 1494,
       "imdbRatingSource": "IMDb resmi veri seti (datasets.imdbws.com title.ratings.tsv), 22.12.2026 tarihinde indirildi",
       "ageNote": "Common Sense Media önerilen yaş: 3+ (commonsensemedia.org/tv-reviews/puffin-rock)",
-      "posterSource": "JustWatch TR kapak görseli (og:image) (https://images.justwatch.com/poster/177142154/s718/puffin-rock.jpg)"
+      "posterSource": "JustWatch TR kapak görseli (og:image) (https://images.justwatch.com/poster/177142154/s718/puffin-rock.jpg)",
+      "turkceDublaj": "Var",
+      "turkceAltyazi": "Yok",
+      "dilNotu": "Netflix TR sayfasındaki \"Seslendirme\" / \"Alt yazılar\" listesi (23.12.2026): Türkçe seslendirme var, altyazılarda Türkçe yok."
     },
     {
       "id": 18,
@@ -527,7 +582,10 @@
       "imdbVotes": 1192,
       "imdbRatingSource": "IMDb resmi veri seti (datasets.imdbws.com title.ratings.tsv), 22.12.2026 tarihinde indirildi",
       "ageNote": "Common Sense Media önerilen yaş: 3+ (commonsensemedia.org/tv-reviews/trash-truck)",
-      "posterSource": "JustWatch TR kapak görseli (og:image) (https://images.justwatch.com/poster/222763517/s718/trash-truck.jpg)"
+      "posterSource": "JustWatch TR kapak görseli (og:image) (https://images.justwatch.com/poster/222763517/s718/trash-truck.jpg)",
+      "turkceDublaj": "Var",
+      "turkceAltyazi": "Var",
+      "dilNotu": "Netflix TR sayfasındaki \"Seslendirme\" / \"Alt yazılar\" listesi (23.12.2026)."
     },
     {
       "id": 19,
@@ -540,7 +598,8 @@
       "ne_ogretir": "Sorunları yaratıcı fikirlerle ve takım çalışmasıyla çözmeyi; mizahı ve dostluğu öğretir.",
       "aciklama": "Zeki ve muzip koyun Shaun, çiftlikteki sürüyü sık sık çiftçiye ve çoban köpeği Bitzer'e yakalanmadan eğlenceli planlara sürükler. Diyalogsuz stop-motion bölümler yaratıcı çözümler ve bol kahkaha sunar.",
       "platformlar": [
-        "Netflix"
+        "Netflix",
+        "YouTube (Kuzular Firarda resmî kanalı)"
       ],
       "platform_dogrulama": "JustWatch TR: Netflix. Netflix TR sayfası açılıp başlık doğrulandı.",
       "url": "https://www.netflix.com/tr/title/70155567",
@@ -556,7 +615,10 @@
       "imdbVotes": 20872,
       "imdbRatingSource": "IMDb resmi veri seti (datasets.imdbws.com title.ratings.tsv), 22.12.2026 tarihinde indirildi",
       "ageNote": "Common Sense Media önerilen yaş: 5+ (commonsensemedia.org/tv-reviews/shaun-the-sheep)",
-      "posterSource": "JustWatch TR kapak görseli (og:image) (https://images.justwatch.com/poster/348671062/s718/shaun-the-sheep.jpg)"
+      "posterSource": "JustWatch TR kapak görseli (og:image) (https://images.justwatch.com/poster/348671062/s718/shaun-the-sheep.jpg)",
+      "turkceDublaj": "Diyalogsuz",
+      "turkceAltyazi": "Yok",
+      "dilNotu": "Netflix TR sayfasındaki \"Seslendirme\" / \"Alt yazılar\" listesi (23.12.2026): seslendirme \"İngilizce, Diyalog Yok [Orijinal]\", altyazılarda yalnızca İngilizce. Dizi neredeyse hiç konuşma içermez. Bölümler resmî \"Kuzular Firarda - Shaun the Sheep\" YouTube kanalında (@ShaunTheSheepTurkiye) yayımlanıyor."
     },
     {
       "id": 20,
@@ -585,7 +647,10 @@
       "imdbVotes": 8887,
       "imdbRatingSource": "IMDb resmi veri seti (datasets.imdbws.com title.ratings.tsv), 22.12.2026 tarihinde indirildi",
       "ageNote": "Common Sense Media önerilen yaş: 7+ (commonsensemedia.org/tv-reviews/carmen-sandiego)",
-      "posterSource": "JustWatch TR kapak görseli (og:image) (https://images.justwatch.com/poster/98354575/s718/carmen-sandiego.jpg)"
+      "posterSource": "JustWatch TR kapak görseli (og:image) (https://images.justwatch.com/poster/98354575/s718/carmen-sandiego.jpg)",
+      "turkceDublaj": "Var",
+      "turkceAltyazi": "Var",
+      "dilNotu": "Netflix TR sayfasındaki \"Seslendirme\" / \"Alt yazılar\" listesi (23.12.2026)."
     },
     {
       "id": 21,
@@ -614,7 +679,10 @@
       "imdbVotes": 11850,
       "imdbRatingSource": "IMDb resmi veri seti (datasets.imdbws.com title.ratings.tsv), 22.12.2026 tarihinde indirildi",
       "ageNote": "Common Sense Media önerilen yaş: 8+ (commonsensemedia.org/tv-reviews/dragons-race-to-the-edge)",
-      "posterSource": "JustWatch TR kapak görseli (og:image) (https://images.justwatch.com/poster/191851114/s718/dragons-race-to-the-edge.jpg)"
+      "posterSource": "JustWatch TR kapak görseli (og:image) (https://images.justwatch.com/poster/191851114/s718/dragons-race-to-the-edge.jpg)",
+      "turkceDublaj": "Var",
+      "turkceAltyazi": "Var",
+      "dilNotu": "Netflix TR sayfasındaki \"Seslendirme\" / \"Alt yazılar\" listesi (23.12.2026)."
     },
     {
       "id": 22,
@@ -644,7 +712,10 @@
       "imdbRatingSource": "IMDb resmi veri seti (datasets.imdbws.com title.ratings.tsv), 22.12.2026 tarihinde indirildi",
       "releaseYearNote": "IMDb bitiş yılını boş bırakıyor; dizi 2025'te yeni bölümlerle geri döndü.",
       "ageNote": "Common Sense Media önerilen yaş: 5+ (commonsensemedia.org/tv-reviews/phineas-and-ferb)",
-      "posterSource": "JustWatch TR kapak görseli (og:image) (https://images.justwatch.com/poster/332762728/s718/phineas-ve-forb.jpg)"
+      "posterSource": "JustWatch TR kapak görseli (og:image) (https://images.justwatch.com/poster/332762728/s718/phineas-ve-forb.jpg)",
+      "turkceDublaj": "Var",
+      "turkceAltyazi": "Doğrulanamadı",
+      "dilNotu": "The Dubbing Database (dubdb.fandom.com): \"Fineas ve Förb\" Türkçe dublajı; dublajın bulunduğu servisler arasında Disney+ sayılıyor."
     },
     {
       "id": 23,
@@ -673,7 +744,10 @@
       "imdbVotes": 161081,
       "imdbRatingSource": "IMDb resmi veri seti (datasets.imdbws.com title.ratings.tsv), 22.12.2026 tarihinde indirildi",
       "ageNote": "Common Sense Media önerilen yaş: 6+ (commonsensemedia.org/movie-reviews/paddington)",
-      "posterSource": "JustWatch TR kapak görseli (og:image) (https://images.justwatch.com/poster/250097559/s718/ayi-paddington.jpg)"
+      "posterSource": "JustWatch TR kapak görseli (og:image) (https://images.justwatch.com/poster/250097559/s718/ayi-paddington.jpg)",
+      "turkceDublaj": "Var",
+      "turkceAltyazi": "Var",
+      "dilNotu": "TV+ sayfasındaki yayın bilgisi: ses dilleri tr, en; altyazı tr (23.12.2026)."
     },
     {
       "id": 24,
@@ -702,7 +776,10 @@
       "imdbVotes": 118193,
       "imdbRatingSource": "IMDb resmi veri seti (datasets.imdbws.com title.ratings.tsv), 22.12.2026 tarihinde indirildi",
       "ageNote": "Common Sense Media önerilen yaş: 6+ (commonsensemedia.org/movie-reviews/paddington-2)",
-      "posterSource": "JustWatch TR kapak görseli (og:image) (https://images.justwatch.com/poster/262928685/s718/ayi-paddington-2.jpg)"
+      "posterSource": "JustWatch TR kapak görseli (og:image) (https://images.justwatch.com/poster/262928685/s718/ayi-paddington-2.jpg)",
+      "turkceDublaj": "Var",
+      "turkceAltyazi": "Var",
+      "dilNotu": "TV+ sayfasındaki yayın bilgisi: ses dilleri en, tr; altyazı tr (23.12.2026)."
     },
     {
       "id": 25,
@@ -731,7 +808,10 @@
       "imdbVotes": 656192,
       "imdbRatingSource": "IMDb resmi veri seti (datasets.imdbws.com title.ratings.tsv), 22.12.2026 tarihinde indirildi",
       "ageNote": "Common Sense Media önerilen yaş: 8+ (commonsensemedia.org/movie-reviews/zootopia)",
-      "posterSource": "JustWatch TR kapak görseli (og:image) (https://images.justwatch.com/poster/267955272/s718/hayvanlar-sehri.jpg)"
+      "posterSource": "JustWatch TR kapak görseli (og:image) (https://images.justwatch.com/poster/267955272/s718/hayvanlar-sehri.jpg)",
+      "turkceDublaj": "Var",
+      "turkceAltyazi": "Doğrulanamadı",
+      "dilNotu": "The Dubbing Database (dubdb.fandom.com): \"Zootropolis: Hayvanlar Şehri\" Türkçe dublajı; dublajın bulunduğu servisler arasında Disney+ sayılıyor."
     },
     {
       "id": 26,
@@ -760,7 +840,10 @@
       "imdbVotes": 454989,
       "imdbRatingSource": "IMDb resmi veri seti (datasets.imdbws.com title.ratings.tsv), 22.12.2026 tarihinde indirildi",
       "ageNote": "Common Sense Media önerilen yaş: 6+ (commonsensemedia.org/movie-reviews/moana)",
-      "posterSource": "JustWatch TR kapak görseli (og:image) (https://images.justwatch.com/poster/270972514/s718/moana.jpg)"
+      "posterSource": "JustWatch TR kapak görseli (og:image) (https://images.justwatch.com/poster/270972514/s718/moana.jpg)",
+      "turkceDublaj": "Var",
+      "turkceAltyazi": "Doğrulanamadı",
+      "dilNotu": "The Dubbing Database (dubdb.fandom.com): Moana Türkçe dublajı; dublajın bulunduğu servisler arasında Disney+ sayılıyor."
     },
     {
       "id": 27,
@@ -789,7 +872,10 @@
       "imdbVotes": 230970,
       "imdbRatingSource": "IMDb resmi veri seti (datasets.imdbws.com title.ratings.tsv), 22.12.2026 tarihinde indirildi",
       "ageNote": "Common Sense Media önerilen yaş: 6+ (commonsensemedia.org/movie-reviews/luca)",
-      "posterSource": "JustWatch TR kapak görseli (og:image) (https://images.justwatch.com/poster/265374340/s718/luca.jpg)"
+      "posterSource": "JustWatch TR kapak görseli (og:image) (https://images.justwatch.com/poster/265374340/s718/luca.jpg)",
+      "turkceDublaj": "Var",
+      "turkceAltyazi": "Doğrulanamadı",
+      "dilNotu": "The Dubbing Database (dubdb.fandom.com): \"Luka\" Türkçe dublajı; dublajın bulunduğu servis Disney+ olarak sayılıyor."
     },
     {
       "id": 28,
@@ -818,7 +904,10 @@
       "imdbVotes": 978246,
       "imdbRatingSource": "IMDb resmi veri seti (datasets.imdbws.com title.ratings.tsv), 22.12.2026 tarihinde indirildi",
       "ageNote": "Common Sense Media önerilen yaş: 6+ (commonsensemedia.org/movie-reviews/ratatouille)",
-      "posterSource": "JustWatch TR kapak görseli (og:image) (https://images.justwatch.com/poster/268380184/s718/ratatuy.jpg)"
+      "posterSource": "JustWatch TR kapak görseli (og:image) (https://images.justwatch.com/poster/268380184/s718/ratatuy.jpg)",
+      "turkceDublaj": "Var",
+      "turkceAltyazi": "Doğrulanamadı",
+      "dilNotu": "The Dubbing Database (dubdb.fandom.com): \"Ratatuy\" Türkçe dublajı; dublajın bulunduğu servisler arasında Disney+ sayılıyor."
     },
     {
       "id": 29,
@@ -847,7 +936,10 @@
       "imdbVotes": 1267597,
       "imdbRatingSource": "IMDb resmi veri seti (datasets.imdbws.com title.ratings.tsv), 22.12.2026 tarihinde indirildi",
       "ageNote": "Common Sense Media önerilen yaş: 6+ (commonsensemedia.org/movie-reviews/up)",
-      "posterSource": "JustWatch TR kapak görseli (og:image) (https://images.justwatch.com/poster/268660358/s718/yukari-bak.jpg)"
+      "posterSource": "JustWatch TR kapak görseli (og:image) (https://images.justwatch.com/poster/268660358/s718/yukari-bak.jpg)",
+      "turkceDublaj": "Var",
+      "turkceAltyazi": "Doğrulanamadı",
+      "dilNotu": "The Dubbing Database (dubdb.fandom.com): \"Yukarı Bak\" Türkçe dublajı; dublajın bulunduğu servisler arasında Disney+ sayılıyor."
     },
     {
       "id": 30,
@@ -876,7 +968,10 @@
       "imdbVotes": 1211253,
       "imdbRatingSource": "IMDb resmi veri seti (datasets.imdbws.com title.ratings.tsv), 22.12.2026 tarihinde indirildi",
       "ageNote": "Common Sense Media önerilen yaş: 5+ (commonsensemedia.org/movie-reviews/toy-story)",
-      "posterSource": "JustWatch TR kapak görseli (og:image) (https://images.justwatch.com/poster/264267053/s718/oyuncak-hikayesi.jpg)"
+      "posterSource": "JustWatch TR kapak görseli (og:image) (https://images.justwatch.com/poster/264267053/s718/oyuncak-hikayesi.jpg)",
+      "turkceDublaj": "Var",
+      "turkceAltyazi": "Doğrulanamadı",
+      "dilNotu": "The Dubbing Database (dubdb.fandom.com): \"Oyuncak Hikâyesi\" Türkçe dublajı; dublajın bulunduğu servisler arasında Disney+ sayılıyor."
     },
     {
       "id": 31,
@@ -905,7 +1000,10 @@
       "imdbVotes": 1235259,
       "imdbRatingSource": "IMDb resmi veri seti (datasets.imdbws.com title.ratings.tsv), 22.12.2026 tarihinde indirildi",
       "ageNote": "Common Sense Media önerilen yaş: 5+ (commonsensemedia.org/movie-reviews/finding-nemo)",
-      "posterSource": "JustWatch TR kapak görseli (og:image) (https://images.justwatch.com/poster/268611527/s718/kayip-balik-nemo.jpg)"
+      "posterSource": "JustWatch TR kapak görseli (og:image) (https://images.justwatch.com/poster/268611527/s718/kayip-balik-nemo.jpg)",
+      "turkceDublaj": "Var",
+      "turkceAltyazi": "Doğrulanamadı",
+      "dilNotu": "The Dubbing Database (dubdb.fandom.com): \"Kayıp Balık Nemo\" Türkçe dublajı; dublajın bulunduğu servis Disney+ olarak sayılıyor."
     },
     {
       "id": 32,
@@ -936,7 +1034,10 @@
       "imdbVotes": 595845,
       "imdbRatingSource": "IMDb resmi veri seti (datasets.imdbws.com title.ratings.tsv), 22.12.2026 tarihinde indirildi",
       "ageNote": "Common Sense Media önerilen yaş: 6+ (commonsensemedia.org/movie-reviews/kung-fu-panda)",
-      "posterSource": "JustWatch TR kapak görseli (og:image) (https://images.justwatch.com/poster/322132936/s718/kung-fu-panda.jpg)"
+      "posterSource": "JustWatch TR kapak görseli (og:image) (https://images.justwatch.com/poster/322132936/s718/kung-fu-panda.jpg)",
+      "turkceDublaj": "Var",
+      "turkceAltyazi": "Var",
+      "dilNotu": "Netflix TR sayfasındaki \"Seslendirme\" / \"Alt yazılar\" listesi (23.12.2026)."
     },
     {
       "id": 33,
@@ -965,7 +1066,10 @@
       "imdbVotes": 249340,
       "imdbRatingSource": "IMDb resmi veri seti (datasets.imdbws.com title.ratings.tsv), 22.12.2026 tarihinde indirildi",
       "ageNote": "Common Sense Media önerilen yaş: 6+ (commonsensemedia.org/movie-reviews/klaus)",
-      "posterSource": "JustWatch TR kapak görseli (og:image) (https://images.justwatch.com/poster/319889556/s718/sihirli-plan.jpg)"
+      "posterSource": "JustWatch TR kapak görseli (og:image) (https://images.justwatch.com/poster/319889556/s718/sihirli-plan.jpg)",
+      "turkceDublaj": "Var",
+      "turkceAltyazi": "Var",
+      "dilNotu": "Netflix TR sayfasındaki \"Seslendirme\" / \"Alt yazılar\" listesi (23.12.2026)."
     },
     {
       "id": 34,
@@ -994,7 +1098,148 @@
       "imdbVotes": 739274,
       "imdbRatingSource": "IMDb resmi veri seti (datasets.imdbws.com title.ratings.tsv), 22.12.2026 tarihinde indirildi",
       "ageNote": "Common Sense Media önerilen yaş: 7+ (commonsensemedia.org/movie-reviews/coco)",
-      "posterSource": "JustWatch TR kapak görseli (og:image) (https://images.justwatch.com/poster/109838349/s718/coco.jpg)"
+      "posterSource": "JustWatch TR kapak görseli (og:image) (https://images.justwatch.com/poster/109838349/s718/coco.jpg)",
+      "turkceDublaj": "Var",
+      "turkceAltyazi": "Doğrulanamadı",
+      "dilNotu": "The Dubbing Database (dubdb.fandom.com): Coco Türkçe dublajı; dublajın bulunduğu servisler arasında Disney+ sayılıyor."
+    },
+    {
+      "slug": "cyberchase",
+      "baslik_tr": "Cyberchase",
+      "baslik_orijinal": "Cyberchase",
+      "tur": "Dizi",
+      "kategori": "Bilim & Uzay",
+      "alt_tema": "Matematik & Problem Çözme",
+      "yas": "5+",
+      "age": "5+",
+      "ageNote": "Common Sense Media 5+ öneriyor; Reading Rockets diziyi 8–12 yaş için matematik ve problem çözme kaynağı olarak listeliyor.",
+      "releaseYear": "2002–günümüz",
+      "releaseYearNote": "İngilizce Vikipedi: 21 Ocak 2002 – günümüz.",
+      "imdbRating": 6.9,
+      "imdbVotes": 3431,
+      "imdbId": "tt0309141",
+      "plot": "Jackie, Matt, Inez ve kuş dostları Digit, siber uzayı kötü Hacker’dan korumak için strateji ve matematik becerilerini kullanır. Her bölümde bir matematik ya da mantık problemi çözülür.",
+      "teaches": "Matematik, mantık, örüntü, ölçme ve şifre çözme gibi becerileri problem çözmede kullanmayı öğretir.",
+      "platformlar": [
+        "YouTube (Cyberchase resmî kanalı)",
+        "YouTube (PBS KIDS resmî kanalı)"
+      ],
+      "platform_dogrulama": "JustWatch TR: Cyberchase Türkiye aramasında sonuç vermedi; Türkiye’de dijital platform bulunamadı. Resmî Cyberchase YouTube kanalı (@Cyberchase.Official) ve PBS KIDS’in Cyberchase oynatma listesi tam bölümler yayımlıyor. Yayınlar İngilizcedir. Kontrol tarihi: 23.12.2026.",
+      "url": "https://www.youtube.com/@Cyberchase.Official",
+      "turkceDublaj": "Var",
+      "turkceAltyazi": "Doğrulanamadı",
+      "dilNotu": "The Dubbing Database (dubdb.fandom.com): Türkçe dublajı \"Uzayda Takip\" adıyla KidsCo’da yayımlanmış. Güncel resmî YouTube yayınları İngilizce; güncel Türkçe dublajlı kaynak doğrulanamadı.",
+      "posterSource": "The Dubbing Database kapak görseli (Cyberchase - Poster.jpg), 500 px genişliğe getirildi",
+      "secimNotu": "IMDb 6,9 ile çıtanın biraz altında; kullanıcının öncelikli önerisi olduğu, Reading Rockets’ın 8–12 yaş için önerdiği ve Common Sense Media’nın eğitici değerini güçlü bulduğu için eklendi.",
+      "id": 35,
+      "posterFile": "posters/cyberchase.jpg",
+      "imdbUrl": "https://www.imdb.com/title/tt0309141/",
+      "imdbRatingSource": "IMDb resmi veri seti (datasets.imdbws.com title.ratings.tsv), 23.12.2026 tarihinde indirildi",
+      "ne_ogretir": "Matematik, mantık, örüntü, ölçme ve şifre çözme gibi becerileri problem çözmede kullanmayı öğretir.",
+      "aciklama": "Jackie, Matt, Inez ve kuş dostları Digit, siber uzayı kötü Hacker’dan korumak için strateji ve matematik becerilerini kullanır. Her bölümde bir matematik ya da mantık problemi çözülür."
+    },
+    {
+      "slug": "xavier-ve-gizli-muze",
+      "baslik_tr": "Xavier ve Gizli Müze",
+      "baslik_orijinal": "Xavier Riddle and the Secret Museum",
+      "tur": "Dizi",
+      "kategori": "Macera & Problem Çözme",
+      "alt_tema": "Tarih & Rol Modeller",
+      "yas": "8+",
+      "age": "8+",
+      "ageNote": "Common Sense Media 8+ öneriyor.",
+      "releaseYear": "2019–2026",
+      "releaseYearNote": "İngilizce Vikipedi: 11 Kasım 2019 – 12 Ocak 2026.",
+      "imdbRating": 8.0,
+      "imdbVotes": 245,
+      "imdbId": "tt11183572",
+      "plot": "Xavier, kız kardeşi Yadina, arkadaşları Brad ve robotları Berby, Gizli Müze’ye gidip çocukluk hâlleriyle karşılaştıkları tarihî kişilerden ilham alır. Her bölümde Rosa Parks ya da Leonardo da Vinci gibi bir kahraman, karakterlerin kendi sorunlarını aşmasına yardım eder.",
+      "teaches": "Tarihe yön vermiş bilim insanlarını, sanatçıları ve liderleri tanıtır; cesaret, nezaket ve azmi gerçek rol modeller üzerinden öğretir.",
+      "platformlar": [
+        "YouTube (Minika resmî kanalı, Türkçe dublaj)",
+        "YouTube (PBS KIDS resmî kanalı, İngilizce)"
+      ],
+      "platform_dogrulama": "JustWatch TR’de Türkiye için yayın seçeneği bulunamadı. Minika’nın resmî YouTube kanalındaki (@Minika) \"Xavier ve Gizli Müze\" oynatma listesinde tam bölümler (yaklaşık 11 dk) var. PBS KIDS resmî kanalında İngilizce bölümler var. Kontrol tarihi: 23.12.2026.",
+      "url": "https://www.youtube.com/playlist?list=PL3SYJsQARR4vtytA0sqfil1QcNZLRnnAF",
+      "turkceDublaj": "Var",
+      "turkceAltyazi": "Doğrulanamadı",
+      "dilNotu": "The Dubbing Database (dubdb.fandom.com): Türkçe dublajı \"Xavier ve Gizli Müze\" 2021’de MinikaGO’da yayımlandı. Minika’nın resmî YouTube kanalında Türkçe adıyla bölümler bulunuyor.",
+      "posterSource": "The Dubbing Database kapak görseli (Xavier Riddle and the Secret Museum - poster (English).jpg), 500 px genişliğe getirildi",
+      "id": 36,
+      "posterFile": "posters/xavier-ve-gizli-muze.jpg",
+      "imdbUrl": "https://www.imdb.com/title/tt11183572/",
+      "imdbRatingSource": "IMDb resmi veri seti (datasets.imdbws.com title.ratings.tsv), 23.12.2026 tarihinde indirildi",
+      "ne_ogretir": "Tarihe yön vermiş bilim insanlarını, sanatçıları ve liderleri tanıtır; cesaret, nezaket ve azmi gerçek rol modeller üzerinden öğretir.",
+      "aciklama": "Xavier, kız kardeşi Yadina, arkadaşları Brad ve robotları Berby, Gizli Müze’ye gidip çocukluk hâlleriyle karşılaştıkları tarihî kişilerden ilham alır. Her bölümde Rosa Parks ya da Leonardo da Vinci gibi bir kahraman, karakterlerin kendi sorunlarını aşmasına yardım eder."
+    },
+    {
+      "slug": "molly-of-denali",
+      "baslik_tr": "Molly of Denali",
+      "baslik_orijinal": "Molly of Denali",
+      "tur": "Dizi",
+      "kategori": "Duygular & Yaşam",
+      "alt_tema": "Kültür, Coğrafya & Araştırma",
+      "yas": "5+",
+      "age": "5+",
+      "ageNote": "Common Sense Media 5+ öneriyor.",
+      "releaseYear": "2019–günümüz",
+      "releaseYearNote": "İngilizce Vikipedi: 15 Temmuz 2019 – günümüz.",
+      "imdbRating": 8.7,
+      "imdbVotes": 322,
+      "imdbId": "tt8651594",
+      "plot": "Alaska’da yaşayan Alaska Yerlisi Molly, ailesinin ticaret noktasında arkadaşları Tooey ve Trini ile günlük maceralar yaşar. İki çizgi hikâye arasında Alaska’da çekilmiş canlı çekim bir bölüm yer alır.",
+      "teaches": "Alaska Yerli kültürünü, farklı yaşam biçimlerine saygıyı, doğayı ve bilgiyi araştırıp kaynaklardan öğrenmeyi öğretir.",
+      "platformlar": [
+        "YouTube (PBS KIDS resmî kanalı, İngilizce)",
+        "YouTube (Minika resmî kanalı, Türkçe, kısa klipler)"
+      ],
+      "platform_dogrulama": "JustWatch TR’de Türkiye için sayfa bulunamadı. PBS KIDS resmî kanalındaki Molly of Denali oynatma listesi tam bölümler yayımlıyor (İngilizce). Minika ve MinikaÇOCUK resmî kanallarında \"Molly\" adıyla yaklaşık 3 dakikalık Türkçe klipler var. Kontrol tarihi: 23.12.2026.",
+      "url": "https://www.youtube.com/playlist?list=PLa8HWWMcQEGRhqI2vfh30TPvRO1m4FLWS",
+      "turkceDublaj": "Var",
+      "turkceAltyazi": "Doğrulanamadı",
+      "dilNotu": "The Dubbing Database (dubdb.fandom.com): Türkçe dublajı \"Molly\" adıyla MinikaÇocuk’ta yayımlandı. Tam bölümlerin güncel olarak İngilizce PBS KIDS kanalında olduğu doğrulandı.",
+      "posterSource": "The Dubbing Database kapak görseli (Molly of Denali - poster (English).jpg), 500 px genişliğe getirildi",
+      "secimNotu": "Türkiye’de resmî adı doğrulanamadığı için orijinal ad kullanıldı; Minika klipleri \"Molly\" adını kullanıyor.",
+      "id": 37,
+      "posterFile": "posters/molly-of-denali.jpg",
+      "imdbUrl": "https://www.imdb.com/title/tt8651594/",
+      "imdbRatingSource": "IMDb resmi veri seti (datasets.imdbws.com title.ratings.tsv), 23.12.2026 tarihinde indirildi",
+      "ne_ogretir": "Alaska Yerli kültürünü, farklı yaşam biçimlerine saygıyı, doğayı ve bilgiyi araştırıp kaynaklardan öğrenmeyi öğretir.",
+      "aciklama": "Alaska’da yaşayan Alaska Yerlisi Molly, ailesinin ticaret noktasında arkadaşları Tooey ve Trini ile günlük maceralar yaşar. İki çizgi hikâye arasında Alaska’da çekilmiş canlı çekim bir bölüm yer alır."
+    },
+    {
+      "slug": "the-deep-nektonlar",
+      "baslik_tr": "The Deep (Nektonlar)",
+      "baslik_orijinal": "The Deep",
+      "tur": "Dizi",
+      "kategori": "Doğa & Hayvanlar",
+      "alt_tema": "Okyanus Keşfi & Aile",
+      "yas": "7+",
+      "age": "7+",
+      "ageNote": "Common Sense Media 7+ öneriyor.",
+      "releaseYear": "2015–2022",
+      "releaseYearNote": "İngilizce Vikipedi: 7 Aralık 2015 – 19 Temmuz 2022.",
+      "imdbRating": 7.8,
+      "imdbVotes": 1195,
+      "imdbId": "tt4991910",
+      "plot": "Nekton ailesi, denizaltı araçlarıyla okyanusların derinliklerini keşfeder; gizemli batıkları, bilinmeyen deniz canlılarını ve su altı sırlarını araştırırken tehlikelerle karşılaşır.",
+      "teaches": "Deniz keşiflerini, okyanus canlılarını ve ailece iş birliğiyle sorun çözmeyi öğretir.",
+      "platformlar": [
+        "YouTube (WildBrain Çocuklar resmî kanalı, Türkçe)"
+      ],
+      "platform_dogrulama": "JustWatch TR: \"Türkiye: Nektonlar için yayın hizmeti mevcut değil.\" WildBrain’in resmî Türkçe kanalı WildBrain Çocuklar (@WildBrainCocuklar, doğrulanmış) The Deep derlemeleri (yaklaşık 55 dk) yayımlıyor. Kontrol tarihi: 23.12.2026.",
+      "url": "https://www.youtube.com/@WildBrainCocuklar",
+      "turkceDublaj": "Var",
+      "turkceAltyazi": "Doğrulanamadı",
+      "dilNotu": "The Dubbing Database (dubdb.fandom.com): iki Türkçe dublaj kaydı var: \"Nektonlar\" (Netflix) ve \"Denizaltı Kaşifleri\" (Da Vinci, MinikaGO). WildBrain Çocuklar kanalındaki videolar Türkçe başlık ve açıklama taşıyor.",
+      "posterSource": "JustWatch TR kapak görseli (og:image), 500 px genişliğe getirildi",
+      "secimNotu": "JustWatch TR’deki Türkçe adı \"Nektonlar\"; başlıkta orijinal adla birlikte verildi.",
+      "id": 38,
+      "posterFile": "posters/the-deep-nektonlar.jpg",
+      "imdbUrl": "https://www.imdb.com/title/tt4991910/",
+      "imdbRatingSource": "IMDb resmi veri seti (datasets.imdbws.com title.ratings.tsv), 23.12.2026 tarihinde indirildi",
+      "ne_ogretir": "Deniz keşiflerini, okyanus canlılarını ve ailece iş birliğiyle sorun çözmeyi öğretir.",
+      "aciklama": "Nekton ailesi, denizaltı araçlarıyla okyanusların derinliklerini keşfeder; gizemli batıkları, bilinmeyen deniz canlılarını ve su altı sırlarını araştırırken tehlikelerle karşılaşır."
     }
   ],
   "yedek_oneriler": [

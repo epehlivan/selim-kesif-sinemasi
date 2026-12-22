@@ -17,7 +17,15 @@ export interface Cartoon {
   platformlar: string[];
   url: string | null;
   posterFile: string;
+  /** Türkçe dublaj durumu: Var / Yok / Orijinal Türkçe / Diyalogsuz / Doğrulanamadı */
+  turkceDublaj: DubStatus;
+  /** Türkçe altyazı durumu: Var / Yok / Doğrulanamadı */
+  turkceAltyazi: SubStatus;
+  dilNotu?: string;
 }
+
+export type DubStatus = 'Var' | 'Yok' | 'Orijinal Türkçe' | 'Diyalogsuz' | 'Doğrulanamadı';
+export type SubStatus = 'Var' | 'Yok' | 'Doğrulanamadı';
 
 export interface CategoryInfo {
   key: CategoryKey;
@@ -107,16 +115,28 @@ export function ageNumber(c: Cartoon): number {
   return m ? Number(m[0]) : 0;
 }
 
-/** Yalnızca doğrulanmış, YouTube olmayan bağlantılar gösterilir. */
+/** Yalnızca doğrulanmış https bağlantıları gösterilir (resmî YouTube kanalları dahil). */
 export function verifiedUrl(c: Cartoon): string | null {
   if (!c.url) return null;
   try {
     const u = new URL(c.url);
-    if (/youtube|youtu\.be/i.test(u.hostname)) return null;
     return u.protocol === 'https:' ? c.url : null;
   } catch {
     return null;
   }
+}
+
+export function isYoutubeUrl(url: string): boolean {
+  try {
+    return /(^|\.)(youtube\.com|youtu\.be)$/i.test(new URL(url).hostname);
+  } catch {
+    return false;
+  }
+}
+
+/** Türkçe sesle izlenebilir: dublajı var ya da yapım zaten Türkçe. */
+export function hasTurkishAudio(c: Cartoon): boolean {
+  return c.turkceDublaj === 'Var' || c.turkceDublaj === 'Orijinal Türkçe';
 }
 
 export const ALL_PLATFORMS: string[] = Array.from(

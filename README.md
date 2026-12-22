@@ -1,6 +1,6 @@
 # Selim'in Keşif Sineması
 
-8 yaş için seçilmiş 15 eğitici çizgi dizi ve filmin Türkçe, animasyonlu kataloğu. YouTube bağlantısı içermez.
+8 yaş için seçilmiş 38 eğitici çizgi dizi ve filmin Türkçe, animasyonlu kataloğu. İzleme kaynakları arasında resmî YouTube kanalları da yer alabilir.
 
 ## Yerelde çalıştırma
 

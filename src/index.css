@@ -714,3 +714,36 @@ ul { margin: 0; padding: 0; list-style: none; }
   *, *::before, *::after { animation-duration: 0.001s !important; animation-iteration-count: 1 !important; transition-duration: 0.001s !important; }
   html { scroll-behavior: auto; }
 }
+
+/* ---------------- Türkçe dil rozetleri (SD-4) ---------------- */
+.lang-badges { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 8px; }
+.lang-badge {
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+.lang-badge.dub-yes { background: rgba(227, 30, 36, 0.16); color: #ff8a8e; border-color: rgba(227, 30, 36, 0.45); }
+.lang-badge.sub-yes { background: rgba(42, 212, 255, 0.13); color: #7fe3ff; border-color: rgba(42, 212, 255, 0.4); }
+.lang-badge.dub-no { background: rgba(255, 255, 255, 0.06); color: var(--ink-soft); border-color: var(--line); }
+.lang-badge.dub-na, .lang-badge.dub-unknown { background: rgba(255, 255, 255, 0.05); color: var(--ink-soft); border: 1px dashed var(--line); }
+
+.detail-lang { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 4px 0 8px; }
+.detail-lang div { padding: 10px 12px; border-radius: 14px; background: color-mix(in srgb, var(--ink) 7%, transparent); }
+.detail-lang dt { font-size: 0.68rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-soft); }
+.detail-lang dd { margin: 4px 0 0; font-family: var(--font-display); font-weight: 800; font-size: 1.05rem; }
+.detail-lang dd.dub-yes { color: #ff8a8e; }
+.detail-lang dd.sub-yes { color: #7fe3ff; }
+.detail-lang dd.dub-no, .detail-lang dd.dub-unknown, .detail-lang dd.dub-na { color: var(--ink-soft); }
+.detail-lang-note { font-size: 0.84rem; color: var(--ink-soft); line-height: 1.5; margin: 0 0 6px; }
+
+[data-theme='klasik'] .lang-badge.dub-yes { background: #fde8e8; color: #b3121a; border-color: #f1b9bb; }
+[data-theme='klasik'] .lang-badge.sub-yes { background: #e3f4fb; color: #0b6a8a; border-color: #b5ddec; }
+[data-theme='klasik'] .lang-badge.dub-no, [data-theme='klasik'] .lang-badge.dub-na, [data-theme='klasik'] .lang-badge.dub-unknown { background: #eef3f1; color: var(--ink-soft); border-color: #c9d5d1; }
+[data-theme='klasik'] .detail-lang div { background: #f3f6f5; }
+[data-theme='klasik'] .detail-lang dd.dub-yes { color: #b3121a; }
+[data-theme='klasik'] .detail-lang dd.sub-yes { color: #0b6a8a; }
