@@ -22,6 +22,10 @@ export interface Cartoon {
   /** Türkçe altyazı durumu: Var / Yok / Doğrulanamadı */
   turkceAltyazi: SubStatus;
   dilNotu?: string;
+  /** Aynı film/dizi serisinin adı (ör. "Ejderhanı Nasıl Eğitirsin"). */
+  seri?: string;
+  /** Seri içindeki izleme sırası. */
+  seriSira?: number;
 }
 
 export type DubStatus = 'Var' | 'Yok' | 'Orijinal Türkçe' | 'Diyalogsuz' | 'Doğrulanamadı';
@@ -137,6 +141,14 @@ export function isYoutubeUrl(url: string): boolean {
 /** Türkçe sesle izlenebilir: dublajı var ya da yapım zaten Türkçe. */
 export function hasTurkishAudio(c: Cartoon): boolean {
   return c.turkceDublaj === 'Var' || c.turkceDublaj === 'Orijinal Türkçe';
+}
+
+/** Aynı serideki diğer yapımlar, seri sırasına göre. */
+export function seriesOthers(c: Cartoon): Cartoon[] {
+  if (!c.seri) return [];
+  return CARTOONS.filter((x) => x.seri === c.seri && x.slug !== c.slug).sort(
+    (a, b) => (a.seriSira ?? 99) - (b.seriSira ?? 99) || startYear(a) - startYear(b),
+  );
 }
 
 export const ALL_PLATFORMS: string[] = Array.from(

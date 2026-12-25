@@ -11,6 +11,7 @@ import {
   isPlatformUnverified,
   platformName,
   posterSrc,
+  seriesOthers,
   startYear,
   verifiedUrl,
   type Cartoon,
@@ -622,8 +623,10 @@ function DetailModal(props: {
   onToggleList: (s: string) => void;
   onToggleWatched: (s: string) => void;
   onClose: () => void;
+  onOpen: (c: Cartoon) => void;
 }) {
   const { c } = props;
+  const others = seriesOthers(c);
   const key = categoryKeyOf(c.kategori);
   const url = verifiedUrl(c);
   return (
@@ -653,6 +656,24 @@ function DetailModal(props: {
           <div><dt>Türkçe altyazı</dt><dd className={c.turkceAltyazi === 'Var' ? 'sub-yes' : c.turkceAltyazi === 'Yok' ? 'dub-no' : 'dub-unknown'}>{c.turkceAltyazi}</dd></div>
         </dl>
         {c.dilNotu && <p className="detail-lang-note">{c.dilNotu}</p>}
+        {others.length > 0 && (
+          <section className="detail-series" aria-label="Aynı seriden">
+            <h3>Aynı seriden · {c.seri}</h3>
+            <ul className="series-list">
+              {others.map((o) => (
+                <li key={o.slug}>
+                  <button type="button" className="series-item" onClick={() => props.onOpen(o)} aria-label={o.baslik_tr + ' detaylarını aç'}>
+                    <img src={posterSrc(o.slug)} alt="" loading="lazy" width={500} height={713} />
+                    <span className="series-text">
+                      <b>{o.baslik_tr}</b>
+                      <small>{o.tur} · {o.releaseYear} · ★ {o.imdbRating.toFixed(1)}</small>
+                    </span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
         <h3>Nerede İzlenir?</h3>
         <ul className="platforms">
           {c.platformlar.map((p) => (
@@ -886,6 +907,7 @@ export default function App() {
           onToggleList={toggleList}
           onToggleWatched={toggleWatched}
           onClose={() => setDetail(null)}
+          onOpen={(c) => setDetail(c)}
         />
       )}
       {randomOpen && (

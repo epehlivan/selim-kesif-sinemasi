@@ -747,3 +747,14 @@ ul { margin: 0; padding: 0; list-style: none; }
 [data-theme='klasik'] .detail-lang div { background: #f3f6f5; }
 [data-theme='klasik'] .detail-lang dd.dub-yes { color: #b3121a; }
 [data-theme='klasik'] .detail-lang dd.sub-yes { color: #0b6a8a; }
+
+/* ---------------- Aynı seriden ---------------- */
+.series-list { list-style: none; margin: 4px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 8px; }
+.series-item { display: flex; align-items: center; gap: 10px; width: 100%; padding: 6px 10px 6px 6px; border-radius: 14px; border: 1px solid var(--line); background: color-mix(in srgb, var(--ink) 6%, transparent); color: inherit; font: inherit; text-align: left; cursor: pointer; transition: transform 0.15s ease, border-color 0.15s ease; }
+.series-item:hover, .series-item:focus-visible { transform: translateY(-2px); border-color: var(--cb); }
+.series-item img { width: 40px; height: 57px; object-fit: cover; border-radius: 8px; flex: none; }
+.series-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.series-text b { font-size: 0.92rem; line-height: 1.2; }
+.series-text small { font-size: 0.76rem; color: var(--ink-soft); }
+[data-theme='klasik'] .series-item { background: #f3f6f5; }
+@media (max-width: 640px) { .series-list { grid-template-columns: 1fr; } }
