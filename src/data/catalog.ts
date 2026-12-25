@@ -26,6 +26,8 @@ export interface Cartoon {
   seri?: string;
   /** Seri içindeki izleme sırası. */
   seriSira?: number;
+  /** İsteğe bağlı ebeveyn notu (ör. daha küçük yaşa hitap eden veya puanı düşük seri yapımları). */
+  ebeveynNotu?: string;
 }
 
 export type DubStatus = 'Var' | 'Yok' | 'Orijinal Türkçe' | 'Diyalogsuz' | 'Doğrulanamadı';

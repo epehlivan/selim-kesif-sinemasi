@@ -650,6 +650,9 @@ function DetailModal(props: {
           <h3>Ne Öğretir?</h3>
           <p>{c.teaches}</p>
         </div>
+        {c.ebeveynNotu && (
+          <p className="detail-parent-note"><b>Ebeveyn notu:</b> {c.ebeveynNotu}</p>
+        )}
         <h3>Türkçe Dil Seçenekleri</h3>
         <dl className="detail-lang">
           <div><dt>Türkçe dublaj</dt><dd className={dubBadge(c.turkceDublaj).cls}>{c.turkceDublaj}</dd></div>

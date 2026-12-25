@@ -758,3 +758,5 @@ ul { margin: 0; padding: 0; list-style: none; }
 .series-text small { font-size: 0.76rem; color: var(--ink-soft); }
 [data-theme='klasik'] .series-item { background: #f3f6f5; }
 @media (max-width: 640px) { .series-list { grid-template-columns: 1fr; } }
+
+.detail-parent-note { margin: 12px 0 4px; padding: 10px 14px; border-radius: 12px; border: 1px dashed color-mix(in srgb, var(--ink-soft) 55%, transparent); font-size: 0.9rem; line-height: 1.5; color: var(--ink); }
