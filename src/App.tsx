@@ -20,6 +20,7 @@ import {
 } from './data/catalog';
 import { watchlistStorage, type Theme } from './services/watchlistStorage';
 import { HeroScene } from './components/HeroScene';
+import { VitrinCard, VitrinCollage, VitrinHero } from './components/Vitrin';
 
 type TypeFilter = 'Tümü' | 'Dizi' | 'Film';
 type ListFilter = 'hepsi' | 'liste' | 'izlendi';
@@ -174,22 +175,23 @@ function Navbar(props: {
             {Icon.dice} <span>Bu Akşam Ne İzleyelim?</span>
           </button>
           <div className="theme-switch" role="group" aria-label="Tema seçimi">
-            <button
-              className={sinematik ? 'active' : ''}
-              aria-pressed={sinematik}
-              onClick={() => props.onTheme('sinematik')}
-              data-testid="theme-sinematik"
-            >
-              Sinematik Tema
-            </button>
-            <button
-              className={!sinematik ? 'active' : ''}
-              aria-pressed={!sinematik}
-              onClick={() => props.onTheme('klasik')}
-              data-testid="theme-klasik"
-            >
-              Klasik Tema
-            </button>
+            {([
+              ['vitrin', 'Vitrin'],
+              ['sinematik', 'Sinematik'],
+              ['klasik', 'Klasik'],
+            ] as const).map(([key, label]) => (
+              <button
+                key={key}
+                className={props.theme === key ? 'active' : ''}
+                aria-pressed={props.theme === key}
+                aria-label={`${label} Tema`}
+                title={`${label} Tema`}
+                onClick={() => { setMenu(false); props.onTheme(key); }}
+                data-testid={`theme-${key}`}
+              >
+                {label}
+              </button>
+            ))}
           </div>
           <button className="menu-btn" aria-label="Menü" aria-expanded={menu} onClick={() => setMenu((m) => !m)}>
             <span /><span /><span />
@@ -457,6 +459,7 @@ interface Filters {
 
 function Catalog(props: {
   classic: boolean;
+  vitrin?: boolean;
   filters: Filters;
   setFilters: (f: Filters) => void;
   results: Cartoon[];
@@ -469,33 +472,39 @@ function Catalog(props: {
 }) {
   const { filters: f, setFilters } = props;
   const set = (patch: Partial<Filters>) => setFilters({ ...f, ...patch });
+  const searchBox = (
+    <label className="search">
+      {Icon.search}
+      <input
+        type="search"
+        placeholder="Çizgi film ara… (ör. ejderha, robot)"
+        value={f.q}
+        onChange={(e) => set({ q: e.target.value })}
+        aria-label="Çizgi film ara"
+      />
+    </label>
+  );
   const dirty = f.q || f.cat !== 'hepsi' || f.type !== 'Tümü' || f.platform || f.lang !== 'hepsi' || f.list !== 'hepsi' || f.sort !== 'onerilen';
   return (
     <section className="catalog" id="katalog">
       <div className="catalog-head">
         <div>
-          <p className="eyebrow">Katalog</p>
-          <h2 className="section-title">{props.classic ? "Selim'in Keşif Sineması" : 'Tüm keşifler bir arada'}</h2>
+          {!props.vitrin && <p className="eyebrow">Katalog</p>}
+          <h2 className="section-title">{props.classic ? "Selim'in Keşif Sineması" : props.vitrin ? 'Koleksiyon' : 'Tüm keşifler bir arada'}</h2>
           {props.classic && (
             <p className="classic-lead">8 yaş için seçilmiş {CARTOONS.length} eğitici çizgi dizi ve film. Yalnızca resmî ve lisanslı izleme kaynakları listelenir.</p>
           )}
         </div>
-        <p className="result-count" aria-live="polite">
-          <strong>{props.results.length}</strong> / {CARTOONS.length} yapım
-        </p>
+        {!props.vitrin && (
+          <p className="result-count" aria-live="polite">
+            <strong>{props.results.length}</strong> / {CARTOONS.length} yapım
+          </p>
+        )}
+        {props.vitrin && searchBox}
       </div>
 
       <div className="filters">
-        <label className="search">
-          {Icon.search}
-          <input
-            type="search"
-            placeholder="Çizgi film ara… (ör. ejderha, robot)"
-            value={f.q}
-            onChange={(e) => set({ q: e.target.value })}
-            aria-label="Çizgi film ara"
-          />
-        </label>
+        {!props.vitrin && searchBox}
 
         <div className="filter-row" role="group" aria-label="Kategori">
           <span className="filter-label">Dünya</span>
@@ -559,6 +568,12 @@ function Catalog(props: {
         </div>
       </div>
 
+      {props.vitrin && (
+        <p className="result-count vitrin-count" aria-live="polite">
+          <strong>{props.results.length}</strong> / {CARTOONS.length} yapım
+        </p>
+      )}
+
       {props.results.length === 0 ? (
         <div className="empty">
           <p>Bu filtrelerle eşleşen yapım bulunamadı.</p>
@@ -568,7 +583,16 @@ function Catalog(props: {
         </div>
       ) : (
         <div className="grid">
-          {props.results.map((c, i) => (
+          {props.results.map((c, i) => props.vitrin ? (
+            <VitrinCard
+              key={c.slug}
+              c={c}
+              inList={props.watchlist.includes(c.slug)}
+              watched={props.watched.includes(c.slug)}
+              onToggleList={props.onToggleList}
+              onOpen={props.onOpen}
+            />
+          ) : (
             <Card
               key={c.slug}
               c={c}
@@ -791,6 +815,7 @@ export default function App() {
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'vitrin' ? '#f8f7f2' : theme === 'klasik' ? '#f6f8f7' : '#071d1a');
     watchlistStorage.saveTheme(theme);
   }, [theme]);
 
@@ -861,16 +886,20 @@ export default function App() {
         : `Filtre sonucu boş olduğu için ${CARTOONS.length} yapımın tamamı arasından seçiliyor`;
 
   const classic = theme === 'klasik';
+  const vitrin = theme === 'vitrin';
 
   return (
     <>
+      {vitrin && <VitrinCollage />}
       <Navbar theme={theme} onTheme={changeTheme} listCount={watchlist.length} onOpenList={openList} onRandom={() => setRandomOpen(true)} />
       <main>
-        {!classic && <Hero onRandom={() => setRandomOpen(true)} counts={counts} />}
-        {!classic && <Journey onPickCategory={pickCategory} onOpen={setDetail} />}
+        {vitrin && <VitrinHero onBrowse={() => scrollToId('katalog')} />}
+        {theme === 'sinematik' && <Hero onRandom={() => setRandomOpen(true)} counts={counts} />}
+        {theme === 'sinematik' && <Journey onPickCategory={pickCategory} onOpen={setDetail} />}
         {classic && <div className="classic-spacer" id="top" />}
         <Catalog
           classic={classic}
+          vitrin={vitrin}
           filters={filters}
           setFilters={setFilters}
           results={results}

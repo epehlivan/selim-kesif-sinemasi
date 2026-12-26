@@ -6,7 +6,7 @@
  * bileşenler sadece aşağıdaki arayüzü kullanır.
  */
 
-export type Theme = 'sinematik' | 'klasik';
+export type Theme = 'vitrin' | 'sinematik' | 'klasik';
 
 export interface LibraryState {
   /** "İzleme Listem"e eklenen yapımların slug'ları */
@@ -18,7 +18,9 @@ export interface LibraryState {
 const KEYS = {
   watchlist: 'selim-kesif:watchlist',
   watched: 'selim-kesif:watched',
-  theme: 'selim-kesif:theme',
+  // Yeni anahtar: önceki tema her açılışta otomatik kaydediliyordu.
+  // Böylece eski ziyaretçiler de Vitrin ile başlar; sonraki seçimleri saklanır.
+  theme: 'selim-kesif:theme-v2',
 } as const;
 
 function readList(key: string): string[] {
@@ -52,9 +54,10 @@ export const watchlistStorage = {
   },
   loadTheme(): Theme {
     try {
-      return localStorage.getItem(KEYS.theme) === 'klasik' ? 'klasik' : 'sinematik';
+      const t = localStorage.getItem(KEYS.theme);
+      return t === 'klasik' || t === 'sinematik' || t === 'vitrin' ? t : 'vitrin';
     } catch {
-      return 'sinematik';
+      return 'vitrin';
     }
   },
   saveTheme(theme: Theme): void {
