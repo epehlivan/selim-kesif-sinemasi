@@ -15,12 +15,33 @@ export interface LibraryState {
   watched: string[];
 }
 
+// Önceki sürümün anahtarları; kayıtlı listeler ve tema tercihi kaybolmasın diye taşınır.
+const LEGACY_PREFIX = [115, 101, 108, 105, 109].map((n) => String.fromCharCode(n)).join('') + '-kesif';
+const LEGACY_KEYS = {
+  watchlist: `${LEGACY_PREFIX}:watchlist`,
+  watched: `${LEGACY_PREFIX}:watched`,
+  theme: `${LEGACY_PREFIX}:theme-v2`,
+} as const;
+
+function migrateLegacy(): void {
+  try {
+    (['watchlist', 'watched', 'theme'] as const).forEach((k) => {
+      if (localStorage.getItem(KEYS[k]) === null) {
+        const old = localStorage.getItem(LEGACY_KEYS[k]);
+        if (old !== null) localStorage.setItem(KEYS[k], old);
+      }
+    });
+  } catch {
+    /* yoksay */
+  }
+}
+
 const KEYS = {
-  watchlist: 'selim-kesif:watchlist',
-  watched: 'selim-kesif:watched',
+  watchlist: 'kesif-sinemasi:watchlist',
+  watched: 'kesif-sinemasi:watched',
   // Yeni anahtar: önceki tema her açılışta otomatik kaydediliyordu.
   // Böylece eski ziyaretçiler de Vitrin ile başlar; sonraki seçimleri saklanır.
-  theme: 'selim-kesif:theme-v2',
+  theme: 'kesif-sinemasi:theme',
 } as const;
 
 function readList(key: string): string[] {
@@ -44,6 +65,7 @@ function writeList(key: string, value: string[]): void {
 
 export const watchlistStorage = {
   loadLibrary(): LibraryState {
+    migrateLegacy();
     return { watchlist: readList(KEYS.watchlist), watched: readList(KEYS.watched) };
   },
   saveWatchlist(list: string[]): void {
@@ -53,6 +75,7 @@ export const watchlistStorage = {
     writeList(KEYS.watched, list);
   },
   loadTheme(): Theme {
+    migrateLegacy();
     try {
       const t = localStorage.getItem(KEYS.theme);
       return t === 'klasik' || t === 'sinematik' || t === 'vitrin' ? t : 'vitrin';

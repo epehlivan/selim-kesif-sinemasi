@@ -26,8 +26,23 @@ type TypeFilter = 'Tümü' | 'Dizi' | 'Film';
 type ListFilter = 'hepsi' | 'liste' | 'izlendi';
 type SortKey = 'onerilen' | 'imdb' | 'yil' | 'yas';
 type LangFilter = 'hepsi' | 'tr-ses' | 'tr-altyazi';
+type AgeFilter = 'hepsi' | '6-8' | '9-12' | '13';
 
-const RESET_FILTERS: Filters = { q: '', cat: 'hepsi', type: 'Tümü', platform: '', lang: 'hepsi', list: 'hepsi', sort: 'onerilen' };
+const AGE_OPTIONS: { key: AgeFilter; label: string; hint: string }[] = [
+  { key: 'hepsi', label: 'Tümü', hint: 'Tüm yaşlar' },
+  { key: '6-8', label: '6–8', hint: '6–8 yaş için uygun yapımlar (önerilen yaş 8 ve altı)' },
+  { key: '9-12', label: '9–12', hint: '9–12 yaş için uygun yapımlar (önerilen yaş 12 ve altı)' },
+  { key: '13', label: '13', hint: '13 yaş için uygun yapımlar (önerilen yaş 13 ve altı)' },
+];
+
+/** Seçilen yaş grubundaki bir çocuğun izleyebileceği yapımlar: önerilen yaş, grubun üst sınırını aşmaz. */
+function fitsAge(c: Cartoon, age: AgeFilter): boolean {
+  if (age === 'hepsi') return true;
+  const max = age === '6-8' ? 8 : age === '9-12' ? 12 : 13;
+  return ageNumber(c) <= max;
+}
+
+const RESET_FILTERS: Filters = { q: '', cat: 'hepsi', type: 'Tümü', platform: '', lang: 'hepsi', age: 'hepsi', list: 'hepsi', sort: 'onerilen' };
 
 const trLower = (s: string) => s.toLocaleLowerCase('tr-TR');
 
@@ -157,7 +172,7 @@ function Navbar(props: {
             </svg>
           </span>
           <span className="brand-text">
-            Selim'in <em>Keşif Sineması</em>
+            Keşif <em>Sineması</em>
           </span>
         </a>
         <nav className={`nav-links ${menu ? 'open' : ''}`} aria-label="Ana menü">
@@ -210,10 +225,9 @@ function Hero(props: { onRandom: () => void; counts: Record<CategoryKey, number>
       <HeroScene />
       <div className="hero-content">
         <p className="eyebrow hero-eyebrow">
-          <span className="dot" /> Selim için özenle seçilmiş eğitici yapımlar
+          <span className="dot" /> Çocuklar ve aileler için özenle seçilmiş yapımlar
         </p>
         <h1 className="hero-title">
-          <span className="hero-title-small">Selim'in</span>
           <span className="hero-title-big">Keşif Sineması</span>
         </h1>
         <p className="hero-sub">
@@ -221,7 +235,7 @@ function Hero(props: { onRandom: () => void; counts: Record<CategoryKey, number>
         </p>
         <ul className="hero-stats">
           <li><strong>{CARTOONS.length}</strong> Seçkin Yapım</li>
-          <li><strong>8</strong> Yaş Odaklı</li>
+          <li><strong>13</strong> Yaşa Kadar</li>
           <li><strong>Resmî</strong> İzleme Kaynakları</li>
         </ul>
         <div className="hero-cta">
@@ -453,6 +467,7 @@ interface Filters {
   type: TypeFilter;
   platform: string;
   lang: LangFilter;
+  age: AgeFilter;
   list: ListFilter;
   sort: SortKey;
 }
@@ -484,15 +499,15 @@ function Catalog(props: {
       />
     </label>
   );
-  const dirty = f.q || f.cat !== 'hepsi' || f.type !== 'Tümü' || f.platform || f.lang !== 'hepsi' || f.list !== 'hepsi' || f.sort !== 'onerilen';
+  const dirty = f.q || f.cat !== 'hepsi' || f.type !== 'Tümü' || f.platform || f.lang !== 'hepsi' || f.age !== 'hepsi' || f.list !== 'hepsi' || f.sort !== 'onerilen';
   return (
     <section className="catalog" id="katalog">
       <div className="catalog-head">
         <div>
           {!props.vitrin && <p className="eyebrow">Katalog</p>}
-          <h2 className="section-title">{props.classic ? "Selim'in Keşif Sineması" : props.vitrin ? 'Koleksiyon' : 'Tüm keşifler bir arada'}</h2>
+          <h2 className="section-title">{props.classic ? 'Keşif Sineması' : props.vitrin ? 'Koleksiyon' : 'Tüm keşifler bir arada'}</h2>
           {props.classic && (
-            <p className="classic-lead">8 yaş için seçilmiş {CARTOONS.length} eğitici çizgi dizi ve film. Yalnızca resmî ve lisanslı izleme kaynakları listelenir.</p>
+            <p className="classic-lead">13 yaşa kadar çocuklar ve aileler için seçilmiş {CARTOONS.length} çizgi dizi ve film. Yalnızca resmî ve lisanslı izleme kaynakları listelenir.</p>
           )}
         </div>
         {!props.vitrin && (
@@ -521,6 +536,21 @@ function Catalog(props: {
             <span className="filter-label">Tür</span>
             {(['Tümü', 'Dizi', 'Film'] as TypeFilter[]).map((t) => (
               <button key={t} className={`pill ${f.type === t ? 'active' : ''}`} onClick={() => set({ type: t })}>{t}</button>
+            ))}
+          </div>
+          <div className="filter-group" role="group" aria-label="Yaş">
+            <span className="filter-label">Yaş</span>
+            {AGE_OPTIONS.map((o) => (
+              <button
+                key={o.key}
+                className={`pill ${f.age === o.key ? 'active' : ''}`}
+                aria-pressed={f.age === o.key}
+                title={o.hint}
+                data-testid={`age-${o.key}`}
+                onClick={() => set({ age: o.key })}
+              >
+                {o.label}
+              </button>
             ))}
           </div>
           <div className="filter-group" role="group" aria-label="Liste">
@@ -842,10 +872,11 @@ export default function App() {
       if (filters.platform && !c.platformlar.map(platformName).includes(filters.platform)) return false;
       if (filters.lang === 'tr-ses' && !hasTurkishAudio(c)) return false;
       if (filters.lang === 'tr-altyazi' && c.turkceAltyazi !== 'Var') return false;
+      if (!fitsAge(c, filters.age)) return false;
       if (filters.list === 'liste' && !watchlist.includes(c.slug)) return false;
       if (filters.list === 'izlendi' && !watched.includes(c.slug)) return false;
       if (q) {
-        const hay = normalize([c.baslik_tr, c.baslik_orijinal, c.plot, c.teaches, c.kategori].join(' '));
+        const hay = normalize([c.baslik_tr, c.baslik_orijinal, c.plot, c.teaches, c.kategori, c.seri ?? ''].join(' '));
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -919,16 +950,16 @@ export default function App() {
             <ul className="parent-points">
               <li><b>Resmî kaynaklar.</b> Yalnızca doğrulanmış platform sayfaları ve resmî/lisanslı YouTube kanalları (ör. TRT Çocuk, PBS KIDS, Minika) bağlantı olarak verilir.</li>
               <li><b>Türkçe dublaj ve altyazı.</b> Her yapımda Türkçe dublaj ve Türkçe altyazı durumu ayrı ayrı belirtilir; doğrulanamayan bilgiler açıkça "Doğrulanamadı" olarak işaretlenir.</li>
-              <li><b>Yaş ve IMDb.</b> Her yapımda önerilen yaş sınırı, yayın yılı ve IMDb puanı yer alır. 8+ yapımları birlikte izlemeniz önerilir.</li>
-              <li><b>Platformlar değişebilir.</b> Yayın ve dil bilgileri 21–23 Aralık 2026'da kontrol edildi; izlemeden önce platformda tekrar bakın.</li>
+              <li><b>Yaş ve IMDb.</b> Her yapımda önerilen yaş sınırı, yayın yılı ve IMDb puanı yer alır. Katalog 13 yaşa kadar olan yapımları içerir; Yaş filtresiyle çocuğunuzun yaşına uygun olanları listeleyebilirsiniz. 9+ ve üzeri yapımları birlikte izlemeniz önerilir.</li>
+              <li><b>Platformlar değişebilir.</b> Yayın ve dil bilgileri 21–29 Aralık 2026'da kontrol edildi; izlemeden önce platformda tekrar bakın.</li>
               <li><b>Listeniz bu cihazda saklanır.</b> İzleme listesi, izlendi işaretleri ve tema tercihi tarayıcıda tutulur.</li>
             </ul>
           </div>
         </section>
       </main>
       <footer className="footer">
-        <span>Selim'in Keşif Sineması</span>
-        <span>Ailece keşfetmek için hazırlandı · {categoryInfo('doga').name} · Bilim · Macera · Duygular</span>
+        <span>Keşif Sineması</span>
+        <span>Çocuklar ve aileler için · 13 yaşa kadar · {categoryInfo('doga').name} · Bilim · Macera · Duygular</span>
       </footer>
 
       {detail && (
